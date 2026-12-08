@@ -6,6 +6,7 @@ const linksFor = (v) => [
   ["Try the funnel", TRY[v]],
   ["Code on GitHub", "https://github.com/lev559/ascend-demo-funnel"],
   ["Cohort dashboard", "/case/cohorts"],
+  ["Mixpanel board", "https://eu.mixpanel.com/p/1Xt9c77n18oRPCnupFNGKa"],
   ["Analytics memos", "https://github.com/lev559/ascend-demo-funnel/tree/main/analytics"],
 ];
 
@@ -122,6 +123,9 @@ export default function CaseStudy({ v = "rist" }) {
           <li><b>Stripe</b> carries the user id and variants in metadata, so webhook revenue lands on the same person and the same test arm.</li>
           <li><b>Checks</b>: the tracking-plan validator and the daily anomaly rule run on the export.</li>
         </ul>
+        <p>Five Mixpanel boards (executive, funnel, experiments, acquisition, retention) run on the six-month dataset. Two are public and read-only: <a href="https://eu.mixpanel.com/p/1Xt9c77n18oRPCnupFNGKa" target="_blank" rel="noreferrer">Executive weekly</a> and <a href="https://eu.mixpanel.com/p/EtVqB4eNnjUGnrDaJ5jeoz" target="_blank" rel="noreferrer">Experiments</a>.</p>
+        <figure className="c-wide"><a href="https://eu.mixpanel.com/p/1Xt9c77n18oRPCnupFNGKa" target="_blank" rel="noreferrer"><img src="/case/mp_exec.webp" alt="Mixpanel Executive board: weekly engaged subscribers and revenue by source" loading="lazy" /></a><figcaption>Executive board: the North Star (weekly engaged subscribers) and net revenue by source (simulated data)</figcaption></figure>
+        <figure className="c-wide"><a href="https://eu.mixpanel.com/p/EtVqB4eNnjUGnrDaJ5jeoz" target="_blank" rel="noreferrer"><img src="/case/mp_exp.webp" alt="Mixpanel Experiments board: funnels split by variant" loading="lazy" /></a><figcaption>Experiments board: each test in its own window, split by the variant it was assigned</figcaption></figure>
       </section>
 
       <section>
