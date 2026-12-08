@@ -5,6 +5,7 @@ const TRY = { rist: "/?fresh=1", open: "/?fresh=1&angle=private&case=open" };
 const linksFor = (v) => [
   ["Try the funnel", TRY[v]],
   ["Code on GitHub", "https://github.com/lev559/ascend-demo-funnel"],
+  ["Cohort dashboard", "/case/cohorts"],
   ["Analytics memos", "https://github.com/lev559/ascend-demo-funnel/tree/main/analytics"],
 ];
 
@@ -149,6 +150,7 @@ export default function CaseStudy({ v = "rist" }) {
         <figure className="c-wide"><img src="/case/a_ltv_payback.webp" alt="Cumulative LTV by channel against CAC" loading="lazy" /><figcaption>TikTok converts worst and pays back first (~61 days); Google converts best and doesn't pay back within 120 days at today's bids</figcaption></figure>
         <figure className="c-wide"><img src="/case/a_retention.webp" alt="Renewal of 4-week subscribers, activated vs not" loading="lazy" /><figcaption>53% of cancellations say “not using it”. Subscribers who start in the app within 72 h renew at 73% vs 55%, and only 41% do</figcaption></figure>
         <figure className="c-wide"><img src="/case/a_alerts.webp" alt="AI fallback rate with alert days" loading="lazy" /><figcaption>The monitoring rule fired on the outage day</figcaption></figure>
+        <p><b>Subscription cohorts.</b> An interactive table of orders by first-order week and order number, with a metric switch and 13 filters (source, campaign, plan, trial, country, age, platform, app login on day 1 and day 7 and more): <a href="/case/cohorts">open the cohort dashboard</a>.</p>
         <p>Four memos with the decisions, a metrics dictionary with a North Star (weekly engaged subscribers), an experiment playbook and the Mixpanel setup (prod and dev projects, Lexicon, five boards) are <a href="https://github.com/lev559/ascend-demo-funnel/tree/main/analytics" target="_blank" rel="noreferrer">in the repo</a>.</p>
       </section>
 

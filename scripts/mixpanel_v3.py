@@ -85,10 +85,12 @@ def events():
     url = f"{API}/import?strict=1&project_id={os.environ['MIXPANEL_PROJECT_ID']}"
     h = {"Authorization": auth(), "Content-Type": "application/x-ndjson", "Content-Encoding": "gzip"}
     sent = 0
+    start = arg("--from", 1)   # resume: first batch number to send
     for i, b in enumerate(batches(path, sample=frac), 1):
+        if i < start: continue
         st, body = post(url, gzip.compress("\n".join(b).encode()), h); sent += len(b)
         if st != 200: print("batch", i, st, body); sys.exit(1)
-        if i % 25 == 0: print(f"batch {i}: {sent:,} sent")
+        if i % 10 == 0: print(f"batch {i}: {sent:,} sent", flush=True)
     print(f"done: {sent:,} events")
 
 
