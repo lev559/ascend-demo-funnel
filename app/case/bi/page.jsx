@@ -9,8 +9,8 @@ export const metadata = {
 };
 
 // Filled in once the report is published (embed URL from File → Embed report).
-const EMBED_URL = "";
-const REPORT_URL = "";
+const EMBED_URL = "https://lookerstudio.google.com/embed/reporting/a1503693-5a32-481e-a89e-91c00765cefc/page/p_vit5li8aae";
+const REPORT_URL = "https://lookerstudio.google.com/reporting/a1503693-5a32-481e-a89e-91c00765cefc/page/p_vit5li8aae";
 
 const LAYERS = [
   ["Raw", "quietly_raw", "events (714K rows), ad_spend, profiles: the same export that goes to Mixpanel, flattened"],
