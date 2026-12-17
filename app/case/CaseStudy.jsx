@@ -66,6 +66,7 @@ export default function CaseStudy({ v = "rist" }) {
         <div className="c-tldr">
           <div className="c-kicker">In short</div>
           <p><b>What:</b> a working web2app funnel for an AI coach, built alone end to end: research, brand, a 24-screen quiz the AI adapts to each person, a coach chat, a personal plan, a paywall with Stripe test payments.</p>
+          <p><b>Key result (simulated data):</b> an annual trial lifted subscriptions, but a 12-month LTV model showed each subscriber was worth ~40% less, so I reversed it. A follow-up test of a hybrid paywall raised expected 12-month revenue per paywall viewer by 40% (p = 0.07, shipped with a holdout), and paid channels pay back in 2–3 months again.</p>
           <ol>
             <li><b>The AI does real work.</b> It writes every follow-up question, chat turn and 7-day plan; 11 of 12 test situations ran with no template fallback, crisis and prompt-injection checks pass.</li>
             <li><b>Analysed like a data team.</b> Six months of simulated traffic: six sequential A/B tests with power and holdouts (including one shipped decision I reversed), 12-month LTV and payback by channel, the activation lever behind renewals.</li>
