@@ -90,6 +90,14 @@ ch AS (
 ch_old AS (
   SELECT m.channel, p.day, SUM(m.share * p.base) AS base_old
   FROM mix_old m JOIN plan_ltv p USING (plan) GROUP BY 1, 2),
+-- after the fix: plan mix of the hybrid paywall arm in the Nov 23 - Dec 7 follow-up test
+-- (scripts/analyse_dec.py; one mix for all channels, the test is too small to split)
+mix_hybrid AS (
+  SELECT * FROM UNNEST([STRUCT('4w' AS plan, 0.483 AS share), STRUCT('year', 0.293), STRUCT('12w', 0.086),
+                        STRUCT('1w', 0.069), STRUCT('4w_back', 0.069)])),
+ch_hybrid AS (
+  SELECT p.day, SUM(m.share * p.base) AS base_hybrid
+  FROM mix_hybrid m JOIN plan_ltv p USING (plan) GROUP BY 1),
 -- backtest: the same plan model, but weighted by the plan mix of subscribers old enough to be in the
 -- observed curve at that day (young annual-trial subscribers drop out of the observed curve first)
 mix_aged AS (
@@ -104,9 +112,11 @@ SELECT c.channel, c.day, u.cac,
        ROUND(o.ltv, 2) AS ltv_observed,
        ROUND(IF(o.ltv IS NULL, NULL, bt.model_same_mix), 2) AS ltv_model_same_mix,
        ROUND(c.base, 2) AS ltv_base, ROUND(c.low, 2) AS ltv_low, ROUND(c.high, 2) AS ltv_high,
-       ROUND(co.base_old, 2) AS ltv_base_jun_aug_mix
+       ROUND(co.base_old, 2) AS ltv_base_jun_aug_mix,
+       ROUND(hy.base_hybrid, 2) AS ltv_base_after_fix
 FROM ch c
 LEFT JOIN ch_old co ON co.channel = c.channel AND co.day = c.day
+LEFT JOIN ch_hybrid hy ON hy.day = c.day
 LEFT JOIN quietly.mart_ltv_curve o ON o.channel = c.channel AND o.day = c.day
 LEFT JOIN bt ON bt.channel = c.channel AND bt.day = c.day
 LEFT JOIN quietly.mart_unit_economics u ON u.channel = c.channel;
@@ -131,6 +141,9 @@ SELECT f.channel,
        MAX(IF(f.day = 364, f.ltv_base, NULL)) AS ltv_364_base,
        MAX(IF(f.day = 364, f.ltv_high, NULL)) AS ltv_364_high,
        MAX(IF(f.day = 364, f.ltv_base_jun_aug_mix, NULL)) AS ltv_364_base_jun_aug_mix,
+       MAX(IF(f.day = 364, f.ltv_base_after_fix, NULL)) AS ltv_364_after_fix,
+       ROUND(SAFE_DIVIDE(MAX(IF(f.day = 364, f.ltv_base_after_fix, NULL)), ANY_VALUE(f.cac)), 2) AS ltv364_to_cac_after_fix,
+       MIN(IF(f.ltv_base_after_fix >= f.cac, f.day, NULL)) AS payback_day_after_fix,
        ROUND(SAFE_DIVIDE(MAX(IF(f.day = 364, f.ltv_base, NULL)), ANY_VALUE(f.cac)), 2) AS ltv364_to_cac,
        MIN(IF(f.ltv_base >= f.cac, f.day, NULL)) AS payback_day_base,
        MIN(IF(f.ltv_low >= f.cac, f.day, NULL)) AS payback_day_pessimistic
@@ -193,6 +206,18 @@ SELECT test, metric_label, n_c + n_t AS n_total, metric_lift_pct,
             ELSE 'Not significant' END AS verdict
 FROM t;
 
+-- ───────────────────────── follow-up test (Nov 23 - Dec 7) ─────────────────────────
+-- Annual trial (shipped in October) vs hybrid paywall (4-week plan as default, annual trial next to it).
+-- Read-out from scripts/analyse_dec.py on data/v3_dec (simulated); unit = paywall viewer.
+-- value_12m = expected 12-month revenue from the plan model above (0 if no purchase).
+CREATE OR REPLACE TABLE quietly.mart_followup AS
+SELECT * FROM UNNEST([
+  STRUCT(1 AS ord, 'Subscribed (incl. $0 trial starts)' AS metric, 'share' AS unit, 0.156 AS control, 0.1176 AS treatment, -24.6 AS lift_pct, -52.0 AS ci_low_pct, 2.8 AS ci_high_pct, 0.078 AS p),
+  STRUCT(2, 'Cash in first 9 days per viewer', 'usd', 4.13, 3.08, -25.5, -67.0, 16.1, 0.230),
+  STRUCT(3, 'Expected 12-month revenue per viewer (decision metric)', 'usd', 6.55, 9.16, 40.0, -3.5, 83.5, 0.071),
+  STRUCT(4, '12-month LTV per subscriber', 'usd', 41.96, 77.90, 85.6, NULL, NULL, NULL),
+  STRUCT(5, 'Annual-trial share of new subscribers', 'share', 0.641, 0.293, -54.3, NULL, NULL, NULL)]);
+
 -- ───────────────────────── decisions ─────────────────────────
 -- Each row: a decision the data supports, its monthly impact in $ at the simulated run rate (row 0: 12-month
 -- value of one month's subscribers), the risk,
@@ -224,12 +249,12 @@ mixgap AS (
   FROM quietly.mart_ltv_forecast_summary f JOIN ch c USING (channel)),
 share AS (
   SELECT AVG(IF(plan = 'year', 1, 0)) AS s FROM quietly.mart_subscriptions WHERE cohort_month >= '2026-10')
-SELECT 0 AS ord, 'Re-check the annual trial against 12-month revenue, not subscriptions' AS decision,
-       FORMAT('Since October %d%% of new subscribers take the annual trial. At that plan mix, forecast 12-month LTV is $%d vs $%d on the Jun-Aug mix, so Meta and Google stop paying back within a year. Figure = 12-month value lost per month of subscribers.',
+SELECT 0 AS ord, 'Done: annual trial replaced by a hybrid paywall (4-week default, annual next to it)' AS decision,
+       FORMAT('The 12-month model showed the annual trial (%d%% of new subscribers since October) cut 12-month LTV to $%d vs $%d before. Follow-up test Nov 23 - Dec 7, ~1,000 paywall viewers: expected 12-month revenue per viewer +40%% [-4%%, +84%%], p = 0.07. LTV per subscriber $42 -> $78. Shipped with a 10%% holdout. Figure = extra 12-month revenue per month of paywall viewers.',
               CAST(ROUND(100 * share.s) AS INT64), CAST(ROUND(mixgap.now_ltv) AS INT64), CAST(ROUND(mixgap.old_ltv) AS INT64)) AS evidence,
-       ROUND(mixgap.gap * (SELECT ANY_VALUE(subscribers_month) FROM lv), 0) AS usd_per_month,
-       'Year-2 renewals of annual plans are not in the 12-month window; if many renew, the gap shrinks' AS risk,
-       'Revenue per visitor at 30 and 90 days, by plan' AS guardrail
+       ROUND((SELECT treatment - control FROM quietly.mart_followup WHERE ord = 3) * 993 / 15 * 30, 0) AS usd_per_month,
+       'The interval still includes zero: subscriptions (counting $0 trials) dropped, so the result rests on the plan model' AS risk,
+       'Holdout: 30-day revenue per paywall viewer in January; roll back if the hybrid arm is lower' AS guardrail
 FROM mixgap CROSS JOIN share UNION ALL
 SELECT 1 AS ord, 'Move 20% of Google budget to TikTok' AS decision,
        FORMAT('TikTok CAC $43 vs Google $57, similar 90-day LTV; payback 64 vs 125 days. Moves ~$%d a month.', CAST(shift.moved AS INT64)) AS evidence,
@@ -249,11 +274,11 @@ SELECT 3, 'Keep the short quiz (do not ship the long one)',
        'None: this is the status quo',
        'Paywall reach after commitment'
 FROM quiz CROSS JOIN pw UNION ALL
-SELECT 4, 'Re-run the paywall-model test with more traffic',
-       FORMAT('Observed +16.8%% on subscriptions was not significant (p = 0.19): the test was underpowered. Needs ~%s weeks at current traffic.', CAST(pm.w AS STRING)),
+SELECT 4, 'Change the primary metric of paywall tests to revenue per viewer',
+       FORMAT('The September test was judged on subscriptions, which count $0 annual-trial starts. +16.8%% (p = 0.19) would have needed ~%s weeks to confirm, and it was the wrong metric anyway.', CAST(pm.w AS STRING)),
        NULL,
-       'Annual-trial revenue lands a year later; read 30-day revenue per visitor too',
-       'Refund rate and trial-to-paid conversion'
+       'Revenue metrics are noisier: tests need 2-3x the sample',
+       'Pre-register revenue per viewer (30 days) as primary, subscriptions as secondary'
 FROM pm UNION ALL
 SELECT 5, 'Alert on missing events, not only on drops',
        'Sep 22-24 Android paywall event was not sent; September Android conversion read 13.5% instead of 12.4%.',

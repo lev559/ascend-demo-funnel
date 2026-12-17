@@ -1,0 +1,58 @@
+{
+ "test": "paywall-hybrid",
+ "window": "2026-11-23 \u2013 2026-12-07 (follow-up to 2026-12-16)",
+ "simulated": true,
+ "n_control": 500,
+ "n_treatment": 493,
+ "srm_p": 0.824,
+ "subscribed": {
+  "control": 0.156,
+  "treatment": 0.1176,
+  "lift_pct": -24.6,
+  "ci_low_pct": -52.0,
+  "ci_high_pct": 2.8,
+  "p": 0.0784
+ },
+ "cash_9d_per_viewer": {
+  "control": 4.1289,
+  "treatment": 3.0774,
+  "lift_pct": -25.5,
+  "ci_low_pct": -67.0,
+  "ci_high_pct": 16.1,
+  "p": 0.2299
+ },
+ "value_12m_per_viewer": {
+  "control": 6.5451,
+  "treatment": 9.1649,
+  "lift_pct": 40.0,
+  "ci_low_pct": -3.5,
+  "ci_high_pct": 83.5,
+  "p": 0.0714
+ },
+ "ltv_12m_per_subscriber": {
+  "annual_trial": 41.96,
+  "hybrid": 77.9
+ },
+ "plan_mix": {
+  "annual_trial": {
+   "year": 0.641,
+   "month": 0.321,
+   "4w_back": 0.038
+  },
+  "hybrid": {
+   "4w": 0.483,
+   "year": 0.293,
+   "12w": 0.086,
+   "1w": 0.069,
+   "4w_back": 0.069
+  }
+ },
+ "plan_ltv_364": {
+  "1w": 25.53,
+  "4w": 98.91,
+  "4w_back": 65.92,
+  "month": 51.23,
+  "12w": 154.63,
+  "year": 35.88
+ }
+}

@@ -27,11 +27,14 @@ const EXPERIMENTS = [
     lead: "Email given 16.3% → 12.8% (−21%, p < 0.001)", rev: "Revenue/visitor −35% [−69%, −1%], p = 0.04",
     call: "Keep 2 turns. Value that costs completion loses money." },
   { key: "paywall-model", a: "weekly", b: "annual + 7-day trial", when: "Sep–Oct", hyp: "An annual trial earns more per paywall viewer than weekly plans.",
-    lead: "Subscribed 10.6% → 12.3% (+16%, p = 0.20)", rev: "Revenue/viewer D30 +7%, not significant",
-    call: "Ship as a business call: blended CAC fell from $53 to $43. Holdout until Dec 12." },
+    lead: "Subscribed 10.6% → 12.3% (+16%, p = 0.20)", rev: "Revenue/viewer D30 +5–7%, not significant",
+    call: "Shipped as a business call on CAC ($53 → $43). Reversed in December: the 12-month model showed LTV per subscriber falling from ~$77 to ~$46, because a $0 trial start counted as a subscriber." },
   { key: "upsell-offer", a: "single $9.99", b: "bundle $14.99", when: "Oct–Nov", hyp: "A bigger bundle earns more per buyer.",
-    lead: "Bought 20.1% → 16.2% (p = 0.38)", rev: "Revenue/viewer +21% [−33%, +75%]",
+    lead: "Bought 20.1% → 16.2% (p = 0.38)", rev: "Revenue/viewer: +21% within the session, −17% over 30 days; both intervals span ±50%",
     call: "Not called: 300 viewers, ~3,000 needed. Test a bigger change instead." },
+  { key: "paywall-hybrid", a: "annual trial", b: "hybrid (4-week first, annual without trial)", when: "Nov–Dec", hyp: "Fewer but paying subscribers earn more per paywall viewer over 12 months.",
+    lead: "12-month revenue per viewer $6.55 → $9.16 (+40% [−3.5%, +83.5%], p = 0.07)", rev: "Subscribed 15.6% → 11.8% (p = 0.08); LTV per subscriber $42 → $78",
+    call: "Ship hybrid with a 10% holdout, confirm in January. Payback is back: ~56 days on TikTok, ~84 on Meta and Google." },
 ];
 
 const PROMPT = [
@@ -65,7 +68,7 @@ export default function CaseStudy({ v = "rist" }) {
           <p><b>What:</b> a working web2app funnel for an AI coach, built alone end to end: research, brand, a 24-screen quiz the AI adapts to each person, a coach chat, a personal plan, a paywall with Stripe test payments.</p>
           <ol>
             <li><b>The AI does real work.</b> It writes every follow-up question, chat turn and 7-day plan; 11 of 12 test situations ran with no template fallback, crisis and prompt-injection checks pass.</li>
-            <li><b>Analysed like a data team.</b> Six months of simulated traffic: five sequential A/B tests with power and holdouts, LTV and payback by channel, the activation lever behind renewals.</li>
+            <li><b>Analysed like a data team.</b> Six months of simulated traffic: six sequential A/B tests with power and holdouts (including one shipped decision I reversed), 12-month LTV and payback by channel, the activation lever behind renewals.</li>
             <li><b>Data you can trust.</b> Revenue from a Stripe webhook, one identity from visit to payment, a tracking plan as code that caught two real bugs on the live site.</li>
           </ol>
         </div>
@@ -158,9 +161,10 @@ export default function CaseStudy({ v = "rist" }) {
 
       <section>
         <h2>7. Six months of experiments, one at a time</h2>
-        <p className="c-note">The site has almost no real traffic, so I simulated six months of it (Jun–Nov 2026: 56K visitors, 714K events, 1,000 subscribers with renewals, refunds and app usage) with known “true” effects, and analysed it like real data. Simulated numbers are labelled everywhere.</p>
+        <p className="c-note">The site has almost no real traffic, so I simulated six months of it (Jun–Nov 2026: 56K visitors, 714K events, 1,000 subscribers with renewals, refunds and app usage) with known “true” effects, plus a December block (10K visitors) for the follow-up paywall test, and analysed it like real data. Simulated numbers are labelled everywhere.</p>
         <p>At ~300 visitors a day, a 4-week test can't detect less than a 50–70% change in revenue per visitor. So each test was decided on a pre-registered leading indicator, with revenue as a guardrail and a 5% holdout after shipping.</p>
-        <figure className="c-wide"><img src="/case/a_experiments.webp" alt="Five tests: lift with 95% confidence intervals for revenue and for the leading indicator" loading="lazy" /></figure>
+        <p><b>The one I got wrong.</b> The annual trial won on subscriptions and CAC, so I shipped it. A 12-month LTV model later showed it was a mirage: a $0 trial start counts as a subscriber, and LTV per subscriber fell by ~40%, so no paid channel paid back within a year. A follow-up test of a hybrid paywall, judged on 12-month revenue per paywall viewer, came out +40% (p = 0.07). It is shipped with a 10% holdout, and revenue per viewer is now the primary metric for every paywall test.</p>
+        <figure className="c-wide"><img src="/case/a_experiments.webp" alt="Tests: lift with 95% confidence intervals for revenue and for the leading indicator" loading="lazy" /></figure>
         <div className="c-exps">{EXPERIMENTS.map((x) => (
           <div className="c-exp" key={x.key}>
             <div className="c-exp-h"><code>{x.key}</code><span>{x.a} vs {x.b} · {x.when}</span></div>
@@ -177,21 +181,22 @@ export default function CaseStudy({ v = "rist" }) {
           <li><b>Tracking plan as code.</b> 48 events with owners and typed properties in one JSON file; a validator checks any export against it. Running it on the live funnel found a real bug: an event property named <code>length</code> makes the Mixpanel SDK drop <i>every</i> property of that event.</li>
           <li><b>Revenue from the server.</b> A Stripe webhook sends purchases, trial conversions, renewals, failed payments, cancellations and refunds. In the migration window the old browser event missed 7.5% of purchases and under-counted revenue by 3.5%.</li>
           <li><b>One person across web, payments and app.</b> Anonymous device id until the email, then <code>identify</code>; the same id travels in Stripe metadata and signs into the app.</li>
-          <li><b>Monitoring.</b> A daily anomaly rule (robust z against the same weekday) caught both incidents in six months and nothing else: an Android release that stopped sending paywall views, and a model outage that pushed AI fallbacks from 4% to 28%.</li>
+          <li><b>Monitoring.</b> A daily anomaly rule (more than 4 standard errors from the same weekday's 4-week baseline, in the bad direction only) caught both incidents in six months and nothing else: an Android release that stopped sending paywall views, and a model outage that pushed AI fallbacks from 4% to 28%.</li>
         </ul>
-        <figure className="c-wide"><img src="/case/a_ltv_payback.webp" alt="Cumulative LTV by channel against CAC" loading="lazy" /><figcaption>TikTok converts worst and pays back first (~61 days); Google converts best and doesn't pay back within 120 days at today's bids</figcaption></figure>
+        <figure className="c-wide"><img src="/case/a_ltv_payback.webp" alt="Cumulative LTV by channel against CAC" loading="lazy" /><figcaption>TikTok converts worst and pays back first (~2 months); Google converts best and doesn't pay back within 120 days at today's bids. After the paywall fix the 12-month model puts payback at ~56 days on TikTok and ~84 on Meta and Google</figcaption></figure>
         <figure className="c-wide"><img src="/case/a_retention.webp" alt="Renewal of 4-week subscribers, activated vs not" loading="lazy" /><figcaption>53% of cancellations say “not using it”. Subscribers who start in the app within 72 h renew at 73% vs 55%, and only 41% do</figcaption></figure>
         <figure className="c-wide"><img src="/case/a_alerts.webp" alt="AI fallback rate with alert days" loading="lazy" /><figcaption>The monitoring rule fired on the outage day</figcaption></figure>
         <p><b>Subscription cohorts.</b> An interactive table of orders by first-order week and order number, with a metric switch and 20 filters (source, campaign, plan, country, platform, app login, coaching in the first 72 hours, upsell, experiment arm and more): <a href="/case/cohorts">open the cohort dashboard</a>.</p>
         <p><b>Unit economics you can play with.</b> A calculator of CAC, LTV and payback by channel, with sliders for CPC, conversion, price, renewal and activation: <a href="/case/economics">open the calculator</a>. The finding it makes obvious: a 10% conversion win pulls Meta payback from day 84 to day 56, while activation alone barely moves it.</p>
         <p><b>SQL and an incident.</b> Eight weekly questions answered in SQL on the raw export, from the funnel by channel to data-quality checks: <a href="/case/sql">the SQL case</a>. And a root-cause analysis of a three-day “conversion jump” that turned out to be a missing Android event, including the bug it exposed in the alerting: <a href="/case/rca">the RCA</a>.</p>
-        <p>Five memos with the decisions, a metrics dictionary with a North Star (weekly engaged subscribers), an experiment playbook and the Mixpanel setup (prod and dev projects, Lexicon, five boards) are <a href="https://github.com/lev559/ascend-demo-funnel/tree/main/analytics" target="_blank" rel="noreferrer">in the repo</a>.</p>
+        <p>Six memos with the decisions, a metrics dictionary with a North Star (weekly engaged subscribers; revenue per 1,000 visitors is the money metric at the top of the driver tree), an experiment playbook and the Mixpanel setup (prod and dev projects, Lexicon, five boards) are <a href="https://github.com/lev559/ascend-demo-funnel/tree/main/analytics" target="_blank" rel="noreferrer">in the repo</a>.</p>
       </section>
 
       <section>
         <h2>9. What I'd do next with real traffic</h2>
         <ul>
           <li>Fix activation first: a magic-link sign-in on the success page, the first coach message waiting in the app, and <a href="/case/lifecycle">six lifecycle emails</a> with holdouts. It lifts renewal; payback still depends mostly on conversion and CPC, as <a href="/case/economics">the calculator</a> shows.</li>
+          <li>Read the hybrid-paywall holdout in January: revenue per viewer, refunds and the first 4-week renewals.</li>
           <li>Test the paywall without the 1-week plan: it sells the cheapest first charge and almost nobody is still paying at day 35.</li>
           <li>Shift 15–20% of the Google budget to TikTok angles that convert, then confirm with a 4-week geo holdout.</li>
           <li>Replace example reviews with real ones as they come in; add the real rating once it exists.</li>

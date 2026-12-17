@@ -15,3 +15,6 @@ data/v3/sample_dev.ndjson.gz
 data/v3/profiles_dev.ndjson
 data/v3/prod_part*.ndjson.gz
 data/v3/profiles_prod.ndjson
+data/v3_dec/events.ndjson
+data/v3_dec/profiles.ndjson
+data/v3_dec/events.parquet
