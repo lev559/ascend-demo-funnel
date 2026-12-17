@@ -174,6 +174,11 @@
    "type": "number",
    "required": false,
    "description": ""
+  },
+  "lifecycle_holdout": {
+   "type": "boolean",
+   "required": false,
+   "description": "In the 10% lifecycle-email holdout (spec)"
   }
  },
  "events": [
@@ -981,6 +986,187 @@
    "notes": "Name and props fixed by GrowthBook's Mixpanel integration"
   },
   {
+   "event": "case_viewed",
+   "category": "Portfolio",
+   "source": "web",
+   "trigger": "Case page opened",
+   "properties": {
+    "page": {
+     "type": "enum",
+     "required": true,
+     "description": "",
+     "enum": [
+      "case",
+      "cohorts",
+      "economics",
+      "lifecycle",
+      "sql",
+      "rca",
+      "bi"
+     ]
+    },
+    "version": {
+     "type": "enum",
+     "required": true,
+     "description": "",
+     "enum": [
+      "rist",
+      "open"
+     ]
+    },
+    "referrer_domain": {
+     "type": "string",
+     "required": false,
+     "description": ""
+    }
+   },
+   "status": "live",
+   "owner": "Lev",
+   "notes": ""
+  },
+  {
+   "event": "case_section_viewed",
+   "category": "Portfolio",
+   "source": "web",
+   "trigger": "A section heading was at least half on screen for the first time",
+   "properties": {
+    "page": {
+     "type": "enum",
+     "required": true,
+     "description": "",
+     "enum": [
+      "case",
+      "cohorts",
+      "economics",
+      "lifecycle",
+      "sql",
+      "rca",
+      "bi"
+     ]
+    },
+    "version": {
+     "type": "enum",
+     "required": true,
+     "description": "",
+     "enum": [
+      "rist",
+      "open"
+     ]
+    },
+    "section": {
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    "order": {
+     "type": "number",
+     "required": true,
+     "description": ""
+    },
+    "seconds": {
+     "type": "number",
+     "required": true,
+     "description": ""
+    }
+   },
+   "status": "live",
+   "owner": "Lev",
+   "notes": ""
+  },
+  {
+   "event": "case_link_clicked",
+   "category": "Portfolio",
+   "source": "web",
+   "trigger": "Any link on a case page clicked",
+   "properties": {
+    "page": {
+     "type": "enum",
+     "required": true,
+     "description": "",
+     "enum": [
+      "case",
+      "cohorts",
+      "economics",
+      "lifecycle",
+      "sql",
+      "rca",
+      "bi"
+     ]
+    },
+    "version": {
+     "type": "enum",
+     "required": true,
+     "description": "",
+     "enum": [
+      "rist",
+      "open"
+     ]
+    },
+    "label": {
+     "type": "string",
+     "required": true,
+     "description": ""
+    },
+    "target": {
+     "type": "string",
+     "required": true,
+     "description": "Internal path or external hostname"
+    }
+   },
+   "status": "live",
+   "owner": "Lev",
+   "notes": ""
+  },
+  {
+   "event": "case_left",
+   "category": "Portfolio",
+   "source": "web",
+   "trigger": "Reader left or hid the case page (sent with sendBeacon)",
+   "properties": {
+    "page": {
+     "type": "enum",
+     "required": true,
+     "description": "",
+     "enum": [
+      "case",
+      "cohorts",
+      "economics",
+      "lifecycle",
+      "sql",
+      "rca",
+      "bi"
+     ]
+    },
+    "version": {
+     "type": "enum",
+     "required": true,
+     "description": "",
+     "enum": [
+      "rist",
+      "open"
+     ]
+    },
+    "max_scroll_pct": {
+     "type": "number",
+     "required": true,
+     "description": ""
+    },
+    "seconds": {
+     "type": "number",
+     "required": true,
+     "description": ""
+    },
+    "sections_seen": {
+     "type": "number",
+     "required": true,
+     "description": ""
+    }
+   },
+   "status": "live",
+   "owner": "Lev",
+   "notes": ""
+  },
+  {
    "event": "subscription_started",
    "category": "Revenue",
    "source": "server",
@@ -1520,6 +1706,153 @@
    },
    "status": "live",
    "owner": "Trust & Safety",
+   "notes": ""
+  },
+  {
+   "event": "email_sent",
+   "category": "Lifecycle",
+   "source": "server",
+   "trigger": "Email tool accepted a lifecycle send (webhook)",
+   "properties": {
+    "message_id": {
+     "type": "enum",
+     "required": true,
+     "description": "",
+     "enum": [
+      "welcome",
+      "nudge1",
+      "firststep",
+      "reminder",
+      "prerenew",
+      "winback"
+     ]
+    },
+    "variant": {
+     "type": "string",
+     "required": false,
+     "description": "Arm of the message test; holdout users get no email event"
+    },
+    "send_id": {
+     "type": "string",
+     "required": true,
+     "description": "Email tool send id"
+    }
+   },
+   "status": "spec",
+   "owner": "CRM",
+   "notes": "Lifecycle plan: /case/lifecycle. Holdout membership is a profile property, not an event"
+  },
+  {
+   "event": "email_opened",
+   "category": "Lifecycle",
+   "source": "server",
+   "trigger": "Open pixel fired (inflated by Apple MPP; health check only)",
+   "properties": {
+    "message_id": {
+     "type": "enum",
+     "required": true,
+     "description": "",
+     "enum": [
+      "welcome",
+      "nudge1",
+      "firststep",
+      "reminder",
+      "prerenew",
+      "winback"
+     ]
+    },
+    "variant": {
+     "type": "string",
+     "required": false,
+     "description": "Arm of the message test; holdout users get no email event"
+    },
+    "send_id": {
+     "type": "string",
+     "required": true,
+     "description": "Email tool send id"
+    }
+   },
+   "status": "spec",
+   "owner": "CRM",
+   "notes": ""
+  },
+  {
+   "event": "email_clicked",
+   "category": "Lifecycle",
+   "source": "server",
+   "trigger": "Tracked link clicked",
+   "properties": {
+    "message_id": {
+     "type": "enum",
+     "required": true,
+     "description": "",
+     "enum": [
+      "welcome",
+      "nudge1",
+      "firststep",
+      "reminder",
+      "prerenew",
+      "winback"
+     ]
+    },
+    "variant": {
+     "type": "string",
+     "required": false,
+     "description": "Arm of the message test; holdout users get no email event"
+    },
+    "send_id": {
+     "type": "string",
+     "required": true,
+     "description": "Email tool send id"
+    },
+    "link": {
+     "type": "enum",
+     "required": true,
+     "description": "",
+     "enum": [
+      "cta",
+      "manage_plan",
+      "cancel",
+      "option"
+     ]
+    }
+   },
+   "status": "spec",
+   "owner": "CRM",
+   "notes": ""
+  },
+  {
+   "event": "email_unsubscribed",
+   "category": "Lifecycle",
+   "source": "server",
+   "trigger": "Unsubscribed from non-transactional email",
+   "properties": {
+    "message_id": {
+     "type": "enum",
+     "required": true,
+     "description": "",
+     "enum": [
+      "welcome",
+      "nudge1",
+      "firststep",
+      "reminder",
+      "prerenew",
+      "winback"
+     ]
+    },
+    "variant": {
+     "type": "string",
+     "required": false,
+     "description": "Arm of the message test; holdout users get no email event"
+    },
+    "send_id": {
+     "type": "string",
+     "required": true,
+     "description": "Email tool send id"
+    }
+   },
+   "status": "spec",
+   "owner": "CRM",
    "notes": ""
   }
  ]

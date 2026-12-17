@@ -54,8 +54,10 @@ Over six months it fired on exactly the two real incidents and nothing else:
 
 | Day | Metric | Value | Baseline | What happened |
 |---|---|---|---|---|
-| Sep 22 & 24 | Paywall reach after commitment, Android | 47%, 29% | 100% | Release bug: `paywall_viewed` not sent on Android. Purchases were fine; reports weren't |
+| Sep 22–24 | Paywall reach after commitment, Android | 47%, 0%, 29% | 100% | Release bug: `paywall_viewed` not sent on Android. Purchases were fine; reports weren't |
 | Oct 6–7 | AI fallback rate | 28% | 4% | Model provider outage: coach replies fell back to templates, and fewer people checked out that evening (the simulation assumes −18%) |
+
+The first version of the rule fired on Sep 22 and 24 but stayed silent on Sep 23, the worst day: zero paywall views meant no row for that day, so the rate was missing rather than 0. Found during the root-cause analysis ([memo 5](05_rca_android_paywall.md)) and fixed by filling empty days with zeros.
 
 ![Alerts](img/alerts.png)
 

@@ -64,6 +64,15 @@ Generated from `analytics/tracking_plan.json` by `scripts/tracking_plan.py rende
 | `email_submitted` | web | live | Valid email submitted; fires identify(user_id) right after | `marketing_opt_in` boolean |
 | `email_viewed` | web | live | Email screen shown | — |
 
+## Lifecycle
+
+| Event | Source | Status | Trigger | Properties |
+|---|---|---|---|---|
+| `email_clicked` | server | spec | Tracked link clicked | `message_id` enum (welcome, nudge1, firststep, reminder, prerenew, winback)<br>`variant` string?<br>`send_id` string<br>`link` enum (cta, manage_plan, cancel, option) |
+| `email_opened` | server | spec | Open pixel fired (inflated by Apple MPP; health check only) | `message_id` enum (welcome, nudge1, firststep, reminder, prerenew, winback)<br>`variant` string?<br>`send_id` string |
+| `email_sent` | server | spec | Email tool accepted a lifecycle send (webhook)<br><i>Lifecycle plan: /case/lifecycle. Holdout membership is a profile property, not an event</i> | `message_id` enum (welcome, nudge1, firststep, reminder, prerenew, winback)<br>`variant` string?<br>`send_id` string |
+| `email_unsubscribed` | server | spec | Unsubscribed from non-transactional email | `message_id` enum (welcome, nudge1, firststep, reminder, prerenew, winback)<br>`variant` string?<br>`send_id` string |
+
 ## Monetisation
 
 | Event | Source | Status | Trigger | Properties |
@@ -95,6 +104,15 @@ Generated from `analytics/tracking_plan.json` by `scripts/tracking_plan.py rende
 |---|---|---|---|---|
 | `commitment_signed` | web | live | Press-and-hold on the deal screen completed<br><i>Renamed from deal_signed (v2)</i> | — |
 | `result_viewed` | web | live | Plan screen shown | `mode` enum (llm, fallback, error) |
+
+## Portfolio
+
+| Event | Source | Status | Trigger | Properties |
+|---|---|---|---|---|
+| `case_left` | web | live | Reader left or hid the case page (sent with sendBeacon) | `page` enum (case, cohorts, economics, lifecycle, sql, rca, bi)<br>`version` enum (rist, open)<br>`max_scroll_pct` number<br>`seconds` number<br>`sections_seen` number |
+| `case_link_clicked` | web | live | Any link on a case page clicked | `page` enum (case, cohorts, economics, lifecycle, sql, rca, bi)<br>`version` enum (rist, open)<br>`label` string<br>`target` string |
+| `case_section_viewed` | web | live | A section heading was at least half on screen for the first time | `page` enum (case, cohorts, economics, lifecycle, sql, rca, bi)<br>`version` enum (rist, open)<br>`section` string<br>`order` number<br>`seconds` number |
+| `case_viewed` | web | live | Case page opened | `page` enum (case, cohorts, economics, lifecycle, sql, rca, bi)<br>`version` enum (rist, open)<br>`referrer_domain` string? |
 
 ## Revenue
 
@@ -157,3 +175,4 @@ Generated from `analytics/tracking_plan.json` by `scripts/tracking_plan.py rende
 | `subscription_status` | enum (none, trialing, active, cancelled, past_due, ended) | no |  |
 | `ltv_usd` | number | no | Net revenue to date (renewals + upsells − refunds), set by the webhook |
 | `periods_paid` | number | no |  |
+| `lifecycle_holdout` | boolean | no | In the 10% lifecycle-email holdout (spec) |

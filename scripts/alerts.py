@@ -17,9 +17,14 @@ ev["day"] = ev.ts.dt.tz_localize(None).dt.floor("D")
 web = ev[ev.platform == "web"]
 
 
+ALL_DAYS = pd.Index(sorted(web.day.unique()), name="day")
+
+
 def daily(mask, by=None):
+    # reindex to every day: a day with zero events must be a 0, not a missing row.
+    # (Without this the Sep 23 Android paywall day, 0 views, produced NaN and no alert. See reports/05_rca.)
     g = web[mask] if by is None else web[mask & by]
-    return g.groupby("day").device.nunique()
+    return g.groupby("day").device.nunique().reindex(ALL_DAYS, fill_value=0)
 
 
 lv = daily(web.event == "landing_viewed")

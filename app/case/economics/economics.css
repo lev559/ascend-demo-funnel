@@ -1,0 +1,81 @@
+/* case: unit-economics calculator + lifecycle emails */
+.case.ue{max-width:960px}
+.ue-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 14px}
+.ue-tabs button{padding:8px 14px;border-radius:999px;background:var(--night2);color:#fff;border:1px solid rgba(255,255,255,.14);font-weight:600;font-size:14px}
+.ue-tabs button.on{background:var(--apricot);color:var(--night);border-color:var(--apricot)}
+.ue-tabs .ue-reset{margin-left:auto;background:none;border:none;color:var(--apricot)}
+.ue-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+@media (min-width:700px){.ue-kpis{grid-template-columns:repeat(4,1fr)}}
+.ue-kpis div{background:var(--night2);border-radius:14px;padding:12px 14px;font-size:13px;color:rgba(255,255,255,.6)}
+.ue-kpis b{display:block;font:600 24px 'JetBrains Mono',monospace;color:#fff;margin-bottom:2px}
+.ue-kpis div:nth-child(2) b{color:var(--apricot)}
+.ue-chart{margin:0 0 18px;background:var(--night2);border-radius:16px;padding:10px 6px 4px}
+.ue-chart svg{width:100%;height:auto;display:block}
+.ue-chart text{fill:rgba(255,255,255,.55);font:500 11px 'JetBrains Mono',monospace}
+.ue-chart .g{stroke:rgba(255,255,255,.08)}
+.ue-chart .cac{stroke:var(--lav);stroke-dasharray:5 5;stroke-width:1.5}
+.ue-chart .ltv{fill:none;stroke:var(--apricot);stroke-width:2.5}
+.ue-chart .pb{fill:var(--apricot);stroke:var(--night);stroke-width:2}
+.ue-chart .lbl{fill:#fff}
+.ue-chart figcaption{font-size:13px;color:rgba(255,255,255,.55);padding:4px 10px 8px}
+.ue-grid{display:grid;gap:12px}
+@media (min-width:820px){.ue-grid{grid-template-columns:repeat(3,1fr)}}
+.ue-box{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:14px 16px}
+.ue-box h3{margin:0 0 8px;font:500 12px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--lav)}
+.ue-sl{display:block;margin:10px 0 14px}
+.ue-slh{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.ue-slh b{font-weight:500}.ue-slh em{font:600 14px 'JetBrains Mono',monospace;font-style:normal;color:var(--apricot)}
+.ue-sl input{width:100%;accent-color:var(--apricot);margin:6px 0 2px}
+.ue-sl small{display:block;font-size:12px;color:rgba(255,255,255,.5);line-height:1.4}
+.ue-try{margin-top:16px}
+/* lifecycle */
+.lc-t td small{display:block;font-size:12.5px;color:rgba(255,255,255,.5);margin-top:3px;line-height:1.4}
+.lc-t td:first-child{min-width:150px}.lc-t td:nth-child(2){min-width:220px}
+.lc-mails{display:grid;gap:22px}
+@media (min-width:900px){.case.lc{max-width:1080px}.lc-mails{grid-template-columns:repeat(3,1fr)}}
+.lc-tag{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--lav);margin-bottom:8px}
+.lc-mail{background:#fff;color:var(--ink);border-radius:16px;overflow:hidden;font-size:14.5px;line-height:1.5;box-shadow:0 12px 34px rgba(0,0,0,.35)}
+.lc-mh{display:flex;gap:10px;padding:12px 14px;border-bottom:1px solid #eee;background:#f7f6fb}
+.lc-mh b,.lc-mh span,.lc-mh em{display:block}.lc-mh b{font-size:13.5px}.lc-mh span{font-weight:600}
+.lc-mh em{font-style:normal;color:var(--muted);font-size:13px}
+.lc-av{flex:none;width:34px;height:34px;border-radius:50%;background:var(--night);color:var(--apricot);display:grid;place-items:center;font-weight:700}
+.lc-mb{padding:14px 16px}.lc-mb p{margin:0 0 10px}.lc-mb ul{margin:0 0 10px;padding-left:18px}
+.lc-cta{display:block;text-align:center;background:var(--night);color:var(--apricot)!important;font-weight:600;padding:11px;border-radius:12px;text-decoration:none;margin:4px 0 8px}
+.lc-mail .lc-cta:empty{display:none}
+.lc-foot{font-size:12px;color:var(--muted)}
+.lc-opts{display:flex;flex-direction:column;gap:6px;margin:4px 0 10px}
+.lc-opts span{border:1.5px solid var(--sel);color:var(--sel);border-radius:10px;padding:8px 10px;font-weight:600;text-align:center}
+.lc-note{font-size:14px;color:rgba(255,255,255,.7);margin-top:10px}
+.case .lc-mail p,.case .lc-mail li,.case .lc-mail b{color:var(--ink)}
+.case .lc-mail .lc-foot,.case .lc-mh em{color:var(--muted)}
+.lc-mh .lc-av{display:grid}
+.case .ue-try a{color:var(--apricot)}
+@media (max-width:699px){
+.lc-t thead{display:none}
+.lc-t tr{display:block;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.09)}
+.lc-t td{display:block;border:none;padding:2px 0;min-width:0!important}
+.lc-t td[data-l]::before{content:attr(data-l) ": ";font:500 11px 'JetBrains Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--lav)}
+}
+.case .ue-box{padding:14px 16px;margin:0}
+/* sql case */
+.case.sq,.case.rca{max-width:980px}
+.sq-notes{font-size:14px;color:rgba(255,255,255,.55)!important}
+.sq-take{border-left:3px solid var(--apricot);padding-left:12px}
+.sq-t td{font:500 13.5px 'JetBrains Mono',monospace;white-space:nowrap}
+.sq-t th{white-space:nowrap}
+.sq-code summary{cursor:pointer;color:var(--apricot);font-weight:600;font-size:14px;margin:6px 0}
+.sq-code pre{background:#120E22;border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:14px;overflow:auto;font:13px/1.5 'JetBrains Mono',monospace;color:#e8e4f4;max-height:520px}
+.rca-fig{margin:14px 0}.rca-fig img{width:100%;border-radius:14px;display:block}
+.rca-fig figcaption{font-size:13px;color:rgba(255,255,255,.55);margin-top:6px}
+.rca-steps{margin:0 0 12px 20px;color:rgba(255,255,255,.86)}.rca-steps li{margin-bottom:8px}
+.sq-t td,.sq-t th{padding:8px 9px}
+/* bi */
+.bi-embed{position:relative;width:100%;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#fff;margin:8px 0 14px}
+.bi-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.bi-flow{list-style:none;margin:6px 0 16px;padding:0;display:grid;gap:8px}
+.bi-flow li{display:grid;grid-template-columns:90px 1fr;gap:2px 14px;background:var(--night2);border-radius:12px;padding:10px 14px;position:relative}
+.bi-flow li span{grid-row:span 2;font:500 11px 'JetBrains Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--lav);align-self:center}
+.bi-flow li b{font:500 14px 'JetBrains Mono',monospace;color:var(--apricot)}
+.bi-flow li em{font-style:normal;font-size:14px;color:rgba(255,255,255,.75)}
+.bi-flow li:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-13px;color:rgba(255,255,255,.35);font-size:12px}
+.case li a{color:var(--apricot)}

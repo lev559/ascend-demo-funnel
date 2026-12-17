@@ -2,11 +2,13 @@
 // Subscription payment cohorts: cohort week (first order) x order number, with a metric switch and filters.
 // Data: /case/cohorts.json, built by scripts/cohorts_v3.py from the simulated v3 dataset.
 import { useEffect, useMemo, useRef, useState } from "react";
+import CaseTracker from "../CaseTracker";
 
 const DIMS = [
   ["src", "Source"], ["cmp", "Campaign"], ["ang", "Ad angle"], ["plan", "Plan"], ["trial", "Trial"], ["pw", "Paywall model"],
   ["cc", "Country"], ["age", "Age"], ["pf", "Platform"], ["l1", "App login, day 1"], ["l7", "App login, 7 days"],
-  ["coach", "Coach"], ["rsn", "Reason"],
+  ["coach", "Coach"], ["rsn", "Reason"], ["fc", "First charge"], ["act", "Coached in 72 h"], ["ses", "Sessions, 14 days"],
+  ["up", "Upsell bought"], ["em", "Test: entry"], ["ql", "Test: quiz"], ["cl", "Test: chat"],
 ];
 const STATUS = { a: "approved", r: "refunded", f: "failed" };
 const METRICS = {
@@ -95,6 +97,7 @@ export default function Cohorts() {
 
   return (
     <main className="case coh">
+      <CaseTracker page="cohorts" version={back === "/case-study" ? "open" : "rist"} />
       <a className="coh-back" href={back}>← Back to the case</a>
       <div className="c-kicker">Case study · Analytics</div>
       <h1>Subscription <span>cohorts</span></h1>

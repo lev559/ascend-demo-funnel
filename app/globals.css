@@ -251,3 +251,8 @@ footer.legal a{color:inherit;margin:0 6px}
 .scale2 button:hover i{background:#E4DDFF}
 .scale2 button.sel i{background:var(--sel);border-color:var(--sel)}
 .scalel span:nth-child(2){opacity:.7}
+.c-tldr{background:var(--night2);border:1px solid rgba(255,179,107,.35);border-radius:18px;padding:18px 20px;margin:6px 0 4px}
+.c-tldr p{margin-bottom:8px}.c-tldr ol{margin:0 0 0 20px;color:rgba(255,255,255,.86)}.c-tldr li{margin-bottom:6px}
+.c-scroll{overflow-x:auto;margin:6px 0 12px}
+.c-matrix{min-width:720px;font-size:13.5px}.c-matrix td:first-child{color:rgba(255,255,255,.6);white-space:nowrap}
+.c-matrix td:last-child{color:var(--apricot)}

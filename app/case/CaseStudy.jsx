@@ -1,11 +1,17 @@
 // v = "rist": the version for the Rist Labs application (mentions Aligned).
 // v = "open": the general portfolio version, with no reference to any company.
+import CaseTracker from "./CaseTracker";
+
 const TRY = { rist: "/?fresh=1", open: "/?fresh=1&angle=private&case=open" };
 
 const linksFor = (v) => [
   ["Try the funnel", TRY[v]],
   ["Code on GitHub", "https://github.com/lev559/ascend-demo-funnel"],
   ["Cohort dashboard", "/case/cohorts"],
+  ["Unit-economics calculator", "/case/economics"],
+  ["Lifecycle emails", "/case/lifecycle"],
+  ["SQL case", "/case/sql"],
+  ["Root-cause analysis", "/case/rca"],
   ["Mixpanel board", "https://eu.mixpanel.com/p/1Xt9c77n18oRPCnupFNGKa"],
   ["Analytics memos", "https://github.com/lev559/ascend-demo-funnel/tree/main/analytics"],
 ];
@@ -54,7 +60,17 @@ export default function CaseStudy({ v = "rist" }) {
         <p className="c-lead">A web2app {rist ? "relaunch " : ""}funnel for an AI coaching subscription, built end to end: research, positioning, brand, an AI quiz that writes its own questions, a paywall with conversion mechanics and guardrails, and a stack to test it.</p>
         <p className="c-by">{rist ? "Lev Ryazanov · built for the Rist Labs Junior PMM application (Aligned relaunch) · Quietly is a stand-in brand" : "Lev Ryazanov · self-initiated portfolio project · Quietly is a fictional brand I created for it"}</p>
         <nav className="c-links">{LINKS.map(([t, h]) => <a key={t} href={h} target={h.startsWith("http") ? "_blank" : undefined} rel="noreferrer">{t} →</a>)}</nav>
+        <div className="c-tldr">
+          <div className="c-kicker">In short</div>
+          <p><b>What:</b> a working web2app funnel for an AI coach, built alone end to end: research, brand, a 24-screen quiz the AI adapts to each person, a coach chat, a personal plan, a paywall with Stripe test payments.</p>
+          <ol>
+            <li><b>The AI does real work.</b> It writes every follow-up question, chat turn and 7-day plan; 11 of 12 test situations ran with no template fallback, crisis and prompt-injection checks pass.</li>
+            <li><b>Analysed like a data team.</b> Six months of simulated traffic: five sequential A/B tests with power and holdouts, LTV and payback by channel, the activation lever behind renewals.</li>
+            <li><b>Data you can trust.</b> Revenue from a Stripe webhook, one identity from visit to payment, a tracking plan as code that caught two real bugs on the live site.</li>
+          </ol>
+        </div>
       </header>
+      <CaseTracker page="case" version={v} />
 
       <section>
         <h2>1. The brief I set myself</h2>
@@ -80,6 +96,17 @@ export default function CaseStudy({ v = "rist" }) {
           <li>Competitors lean on quasi-diagnoses (“executive dysfunction” after a 3-minute quiz) and countdown timers. Reviews punish surprise billing hardest.</li>
           <li>Four personas as hypotheses: <i>too much at once</i>, <i>knows but doesn't start</i>, <i>at a crossroads</i>, <i>needs to talk it out</i>. Each gets its own ad angle and first-screen card.</li>
         </ul>
+        <h3>What the funnels I walked do, and what I took</h3>
+        <div className="c-scroll"><table className="c-table c-matrix"><thead><tr><th>Mechanic</th><th>Headway</th><th>Liven</th><th>Purpose</th><th>Apt</th><th>Quietly</th></tr></thead><tbody>
+          <tr><td>First screen</td><td>Age cards</td><td>Gender photos</td><td>#1 thing to change</td><td>Chat with the AI</td><td>Reason card, preselected by the ad</td></tr>
+          <tr><td>Quiz format</td><td>~30 screens, emoji scales</td><td>29 statements</td><td>16 taps</td><td>Free-text chat</td><td>Taps + own words; the AI writes 3–5 questions</td></tr>
+          <tr><td>Result</td><td>Projection chart</td><td>Quasi-diagnosis</td><td>Archetype</td><td>Career report</td><td>Plan with one next step and a named technique</td></tr>
+          <tr><td>Loader with yes/no pop-ups</td><td>✓</td><td>✓</td><td>—</td><td>—</td><td>✓ (plan is written meanwhile)</td></tr>
+          <tr><td>Email</td><td>Before the result</td><td>Before the result</td><td>None</td><td>Optional, in chat</td><td>After the chat; consent on its own screen</td></tr>
+          <tr><td>Price pressure</td><td>Timer, −60%</td><td>Timer, scratch card</td><td>$0 trial</td><td>—</td><td>Real 10-min intro price; tested vs annual trial</td></tr>
+          <tr><td>Proof</td><td>Store ratings</td><td>Reviews with generated faces</td><td>Founder</td><td>User count</td><td>Real coach replies; example reviews labelled</td></tr>
+        </tbody></table></div>
+        <p className="c-note">Took: the loader pop-ups, a recommended middle plan, per-day prices, a separate consent screen. Refused: quasi-diagnoses, generated reviews, timers that reset. Walked on mobile in November 2026.</p>
         <p className="c-note">Positioning: {rist ? "the coach you can text on a bad day, who listens" : "a coach you can think out loud with, who listens"}, names one next step and remembers. Calm, honest, practical. Brand direction “Night shift” won a weighted comparison (83 vs 66 vs 59).</p>
       </section>
 
@@ -87,7 +114,8 @@ export default function CaseStudy({ v = "rist" }) {
         <h2>3. The funnel</h2>
         <p>The key decision: <b>the coach adapts to the request</b>. After picking a reason, people describe their situation in a sentence (or tap a typical one). The model then writes the follow-up questions, the coach's replies and the 7-day plan for that person. Only the screen skeleton and safety rules are fixed.</p>
         <div className="c-shots">
-          <Shot src={rist ? "landing" : "landing_open"} cap="Reason = first tap" /><Shot src="write" cap="Their own words" /><Shot src="reflect" cap="Reflection by the model" />
+          <Shot src={rist ? "landing" : "landing_open"} cap="Reason = first tap" /><Shot src="write" cap="Their own words" /><Shot src="q_age" cap="Each question has its own layout" />
+          <Shot src="q_statement" cap="Statements on a growing scale" /><Shot src="reflect" cap="Reflection by the model" /><Shot src="q_energy" cap="Illustrated tiles, a line on why we ask" />
           <Shot src="voice" cap="Pick a voice = pick a coach" /><Shot src="match" cap="Why this coach" /><Shot src="chat" cap="Chat, each turn by the model" />
           <Shot src="plan" cap="Plan: insight, step, technique" /><Shot src="deal" cap="Commitment ritual" /><Shot src="paywall" cap="Paywall" />
         </div>
@@ -154,14 +182,16 @@ export default function CaseStudy({ v = "rist" }) {
         <figure className="c-wide"><img src="/case/a_ltv_payback.webp" alt="Cumulative LTV by channel against CAC" loading="lazy" /><figcaption>TikTok converts worst and pays back first (~61 days); Google converts best and doesn't pay back within 120 days at today's bids</figcaption></figure>
         <figure className="c-wide"><img src="/case/a_retention.webp" alt="Renewal of 4-week subscribers, activated vs not" loading="lazy" /><figcaption>53% of cancellations say “not using it”. Subscribers who start in the app within 72 h renew at 73% vs 55%, and only 41% do</figcaption></figure>
         <figure className="c-wide"><img src="/case/a_alerts.webp" alt="AI fallback rate with alert days" loading="lazy" /><figcaption>The monitoring rule fired on the outage day</figcaption></figure>
-        <p><b>Subscription cohorts.</b> An interactive table of orders by first-order week and order number, with a metric switch and 13 filters (source, campaign, plan, trial, country, age, platform, app login on day 1 and day 7 and more): <a href="/case/cohorts">open the cohort dashboard</a>.</p>
-        <p>Four memos with the decisions, a metrics dictionary with a North Star (weekly engaged subscribers), an experiment playbook and the Mixpanel setup (prod and dev projects, Lexicon, five boards) are <a href="https://github.com/lev559/ascend-demo-funnel/tree/main/analytics" target="_blank" rel="noreferrer">in the repo</a>.</p>
+        <p><b>Subscription cohorts.</b> An interactive table of orders by first-order week and order number, with a metric switch and 20 filters (source, campaign, plan, country, platform, app login, coaching in the first 72 hours, upsell, experiment arm and more): <a href="/case/cohorts">open the cohort dashboard</a>.</p>
+        <p><b>Unit economics you can play with.</b> A calculator of CAC, LTV and payback by channel, with sliders for CPC, conversion, price, renewal and activation: <a href="/case/economics">open the calculator</a>. The finding it makes obvious: a 10% conversion win pulls Meta payback from day 84 to day 56, while activation alone barely moves it.</p>
+        <p><b>SQL and an incident.</b> Eight weekly questions answered in SQL on the raw export, from the funnel by channel to data-quality checks: <a href="/case/sql">the SQL case</a>. And a root-cause analysis of a three-day “conversion jump” that turned out to be a missing Android event, including the bug it exposed in the alerting: <a href="/case/rca">the RCA</a>.</p>
+        <p>Five memos with the decisions, a metrics dictionary with a North Star (weekly engaged subscribers), an experiment playbook and the Mixpanel setup (prod and dev projects, Lexicon, five boards) are <a href="https://github.com/lev559/ascend-demo-funnel/tree/main/analytics" target="_blank" rel="noreferrer">in the repo</a>.</p>
       </section>
 
       <section>
         <h2>9. What I'd do next with real traffic</h2>
         <ul>
-          <li>Fix activation first: a magic-link sign-in on the success page and the first coach message waiting in the app. It moves renewal and, through LTV, every channel's payback.</li>
+          <li>Fix activation first: a magic-link sign-in on the success page, the first coach message waiting in the app, and <a href="/case/lifecycle">six lifecycle emails</a> with holdouts. It lifts renewal; payback still depends mostly on conversion and CPC, as <a href="/case/economics">the calculator</a> shows.</li>
           <li>Test the paywall without the 1-week plan: it sells the cheapest first charge and almost nobody is still paying at day 35.</li>
           <li>Shift 15–20% of the Google budget to TikTok angles that convert, then confirm with a 4-week geo holdout.</li>
           <li>Replace example reviews with real ones as they come in; add the real rating once it exists.</li>

@@ -23,6 +23,7 @@ How a test goes from idea to decision at Quietly. Short on purpose: if a step ta
 
 * **Day 1:** check exposures arrive in both arms and that the SRM check passes.
 * **Daily:** guardrail alerts (`scripts/alerts.py`). A broken guardrail stops the test; a promising primary metric does not end it early.
+* **A jump on one platform** is checked against the step before and after it before anyone calls a winner. A ratio rises when the denominator loses events, too ([memo 5](reports/05_rca_android_paywall.md)).
 
 ## 4. Read-out
 
