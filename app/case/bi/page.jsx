@@ -17,16 +17,18 @@ const LAYERS = [
   ["Staging", "stg_events, stg_subscriptions", "views: typed columns, UTC dates, organic traffic labelled"],
   ["Facts", "fct_money", "every charge, renewal, upsell and refund, signed and tied to its subscription"],
   ["Marts", "8 tables, one per dashboard need", "funnel, channel × day with spend, subscriptions, LTV curve, unit economics, retention, experiments, monitoring"],
-  ["BI", "Looker Studio", "six pages, metrics as calculated fields with definitions, what-if parameters, cross-page filters"],
+  ["BI", "Looker Studio", "eight pages: decisions with $ impact, LTV forecast with a range, metrics as calculated fields, what-if parameters, cross-source filters"],
 ];
 
 const PAGES = [
+  ["Decisions", "Start here: ranked decisions with evidence, $ per month, risk and stop rule; metric tree with the $ value of +1 point on each lever; minimum detectable effect for every test."],
   ["Overview", "Visitors, subscriptions, conversion, net revenue, spend, CAC and ROAS against the previous period; spend by channel; channel table."],
   ["Funnel", "Unique devices per step and step rates by channel and OS, drill-down channel → ad angle and day → week → month."],
   ["Unit economics", "LTV curve per channel against CAC, payback day, and a what-if: change cost per visitor or conversion and watch CAC move."],
   ["Retention", "Cohort heatmap (start month × period), renewal by activation and channel, status mix."],
   ["Experiments", "All five tests: sample-ratio check, primary metric with lift and p-value, revenue per visitor, decision."],
   ["Monitoring", "Daily guardrails against their weekday baseline, alert days, incident annotations."],
+  ["LTV forecast", "12-month LTV by channel from a plan-level retention model, with a 95% range and a backtest against the observed curve; today's plan mix vs the mix before the annual trial."],
 ];
 
 const METRICS = [
@@ -58,7 +60,7 @@ export default function Bi() {
         )}
         {REPORT_URL && <p><a href={REPORT_URL} target="_blank" rel="noreferrer">Open the report in Looker Studio →</a></p>}
         <div className="c-scroll"><table className="c-table"><thead><tr><th>Page</th><th>What it answers</th></tr></thead>
-          <tbody>{PAGES.map(([p, t], i) => <tr key={p}><td><b>{i + 1}. {p}</b></td><td>{t}</td></tr>)}</tbody></table></div>
+          <tbody>{PAGES.map(([p, t], i) => <tr key={p}><td><b>{i}. {p}</b></td><td>{t}</td></tr>)}</tbody></table></div>
       </section>
 
       <section>

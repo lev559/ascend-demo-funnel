@@ -28,3 +28,16 @@ Sandbox tables expire after 60 days unless billing is enabled; re-run steps 3–
 ## Testing
 
 `build.sql` is checked locally before every change (`python3 scripts/bq_test.py`): each statement is transpiled from BigQuery SQL to DuckDB with sqlglot and run on the same files. Results match the memos: experiment read-outs (memo 1), CAC and payback (memo 2), activation vs renewal (memo 3), and the monitoring flags exactly the two incidents (memos 4–5).
+
+## Senior layer: `build_senior.sql` (run after `build.sql`)
+
+| Table | What it holds | Report page |
+|---|---|---|
+| `mart_ltv_plan_params` | Per plan: cycle length, first-cycle value, renewal price, chance of first renewal (q1) and of each later renewal (q), with 95% intervals | 7 |
+| `mart_ltv_forecast` | LTV by day 0–364 per channel: observed, model on the same plan mix (backtest), forecast at today's plan mix (base / low / high), forecast at the Jun–Aug mix | 7 |
+| `mart_ltv_forecast_summary` | One row per channel: backtest error, LTV at 6 and 12 months with range, LTV/CAC, payback day | 7 |
+| `mart_levers` | Metric tree and the $ per month of +1 point on each lever; north star = net revenue per 1,000 visitors (90-day LTV) | 0 |
+| `mart_test_power` | Minimum detectable effect per test and weeks needed to detect the observed lift | 0 |
+| `mart_decisions` | Ranked decisions with evidence, $ per month, risk and stop rule | 0 |
+
+Key finding: since October 58% of new subscribers take the annual trial. At that plan mix the 12-month LTV forecast is ~$46 vs ~$77 on the Jun–Aug mix, so Meta and Google no longer pay back within a year (annual plans' year-2 renewal is outside the window). Backtest: the model lands within 2% of the observed curve for Meta and TikTok, +12% for Google.
